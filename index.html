@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江苏师范大学 | Jiangsu Normal University</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== INTRO LOGO ANIMATION OVERLAY — Official 124-Path JSNU Logo ===== -->
+<div class="intro-overlay" id="introOverlay">
+  <div class="intro-logo-container" id="introLogoContainer">
+    <svg class="intro-logo-svg" id="introLogoSvg" viewBox="0 0 386.13 386.13" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</div>
+
+<script src="js/intro-paths.js"></script>
+<script>
+(function() {
+  var overlay = document.getElementById('introOverlay');
+  var logoSvg = document.getElementById('introLogoSvg');
+  var container = document.getElementById('introLogoContainer');
+  document.body.style.overflow = 'hidden';
+
+  var allPaths = [];
+  var ns = 'http://www.w3.org/2000/svg';
+
+  INTRO_PATHS.forEach(function(data, i) {
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', data.d);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', data.c);
+    p.setAttribute('stroke-width', data.w);
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    logoSvg.appendChild(p);
+    allPaths.push({ el: p, color: data.c, index: i });
+  });
+
+  // Force layout then calculate lengths
+  logoSvg.getBoundingClientRect();
+
+  allPaths.forEach(function(item) {
+    try {
+      var len = item.el.getTotalLength();
+      item.el.setAttribute('stroke-dasharray', len);
+      item.el.setAttribute('stroke-dashoffset', len);
+      item.length = len;
+    } catch(e) {
+      item.length = 100;
+      item.el.setAttribute('stroke-dasharray', '100');
+      item.el.setAttribute('stroke-dashoffset', '100');
+    }
+  });
+
+  // Sort largest (outer) first for natural drawing order
+  allPaths.sort(function(a, b) { return b.length - a.length; });
+
+  var totalPaths = allPaths.length;
+  var drawDuration = 2100;
+
+  allPaths.forEach(function(item, i) {
+    setTimeout(function() {
+      item.el.style.transition = 'stroke-dashoffset 0.35s ease-out';
+      item.el.style.strokeDashoffset = '0';
+    }, i * (drawDuration / totalPaths));
+  });
+
+  // Fill shapes after lines complete
+  setTimeout(function() {
+    allPaths.forEach(function(item) {
+      item.el.setAttribute('fill', item.color);
+      item.el.style.transition = 'none';
+      item.el.setAttribute('stroke', 'none');
+    });
+    container.classList.add('intro-logo-glow');
+  }, drawDuration + 300);
+
+  // Fade out
+  setTimeout(function() {
+    overlay.classList.add('done');
+    document.body.style.overflow = '';
+  }, drawDuration + 1300);
+})();
+</script>
+
+<!-- ===== TOP NAVIGATION ===== -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="logo-official.svg" alt="校徽" class="nav-emblem">
+      江苏师范大学
+    </a>
+    <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <div class="nav-links">
+      <a href="index.html" class="active">首页</a>
+      <a href="campus.html">校园详情</a>
+      <a href="departments.html">院系导航</a>
+      <a href="events.html">活动公布</a>
+      <a href="calendar.html">学年校历</a>
+      <a href="gallery.html">校园风光</a>
+      <a href="history.html">校史沿革</a>
+      <a href="contact.html">关于苏师</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Decorative background silhouettes -->
+<svg class="floating-leaves top-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(120,140,110,0.3)" stroke-width="0.5"/>
+  <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(120,140,110,0.2)" stroke-width="0.3"/>
+  <path d="M100 20 Q130 60 100 100 Q70 60 100 20Z" fill="rgba(160,180,140,0.3)"/>
+  <path d="M100 180 Q70 140 100 100 Q130 140 100 180Z" fill="rgba(160,180,140,0.2)"/>
+</svg>
+
+<svg class="floating-leaves bottom-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 100 Q80 70 100 100 Q80 130 40 100Z" fill="rgba(180,160,130,0.3)"/>
+  <path d="M160 100 Q120 70 100 100 Q120 130 160 100Z" fill="rgba(180,160,130,0.2)"/>
+</svg>
+
+<div class="main-container">
+
+  <!-- ===== HERO HEADER ===== -->
+  <header class="hero-card reveal">
+    <div class="emblem-wrap">
+      <img src="logo-official.svg" alt="江苏师范大学校徽" style="width:100%;height:100%;">
+    </div>
+
+    <div class="hero-text">
+      <h1 class="cn-name">江苏师范大学</h1>
+      <p class="en-name">Jiangsu Normal University</p>
+      <span class="since-line">始于 1952 &nbsp;·&nbsp; 江苏徐州</span>
+    </div>
+  </header>
+
+  <!-- ===== MOTTO — EYE-CATCHING FOCAL ===== -->
+  <section class="motto-section reveal">
+    <div class="motto-bg-card">
+      <p class="motto-label">&mdash; 校 &nbsp; 训 &mdash;</p>
+      <div class="motto-chars">
+        <span class="motto-char">崇</span>
+        <span class="motto-char">德</span>
+        <span class="motto-char">厚</span>
+        <span class="motto-char">学</span>
+        <span class="motto-sep">·</span>
+        <span class="motto-char">励</span>
+        <span class="motto-char">志</span>
+        <span class="motto-char">敏</span>
+        <span class="motto-char">行</span>
+      </div>
+      <p class="motto-pinyin">
+        Chóng Dé &nbsp; Hòu Xué &emsp; Lì Zhì &nbsp; Mǐn Xíng
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== HISTORY TIMELINE ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">History &amp; Heritage</span>
+    <span class="section-title-cn">历史沿革</span>
+  </div>
+
+  <section class="timeline-section reveal">
+    <div class="timeline-card">
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <span class="timeline-year">1952</span>
+          <p class="timeline-event">创建于无锡<br>苏南军区转业干部<br>文化速成学校</p>
+        </div>
+        <div class="timeline-divider"></div>
+        <div class="timeline-item">
+          <span class="timeline-year">1959</span>
+          <p class="timeline-event">成立徐州师范学院<br>开始招收本科生</p>
+        </div>
+        <div class="timeline-divider"></div>
+        <div class="timeline-item">
+          <span class="timeline-year">1996</span>
+          <p class="timeline-event">更名为<br>徐州师范大学</p>
+        </div>
+        <div class="timeline-divider"></div>
+        <div class="timeline-item">
+          <span class="timeline-year">2011</span>
+          <p class="timeline-event">更名为<br>江苏师范大学<br>开启发展新篇章</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAMPUSES ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">Our Campuses</span>
+    <span class="section-title-cn">校区分布</span>
+  </div>
+
+  <div class="collage-grid reveal">
+    <div class="campus-card card-taped">
+      <div class="campus-name">泉山校区</div>
+      <div class="campus-role">主校区</div>
+      <p class="campus-addr">徐州市铜山新区上海路101号</p>
+    </div>
+    <div class="campus-card card-taped">
+      <div class="campus-name">云龙校区</div>
+      <div class="campus-role">分校区</div>
+      <p class="campus-addr">徐州市云龙区彭城街道和平路57号</p>
+    </div>
+    <div class="campus-card card-taped">
+      <div class="campus-name">奎园校区</div>
+      <div class="campus-role">分校区</div>
+      <p class="campus-addr">徐州市解放南路淮塔东南侧</p>
+    </div>
+    <div class="campus-card card-taped">
+      <div class="campus-name">贾汪校区</div>
+      <div class="campus-role">分校区</div>
+      <p class="campus-addr">徐州市贾汪区大泉街道育才路2号</p>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">JSNU in Numbers</span>
+    <span class="section-title-cn">数说师大</span>
+  </div>
+
+  <div class="stats-strip reveal">
+    <div class="stat-scrap">
+      <span class="stat-number">8</span>
+      <span class="stat-label">ESI 全球前 1% 学科</span>
+    </div>
+    <div class="stat-scrap">
+      <span class="stat-number">22</span>
+      <span class="stat-label">专业学院</span>
+    </div>
+    <div class="stat-scrap">
+      <span class="stat-number">65</span>
+      <span class="stat-label">本科招生专业</span>
+    </div>
+    <div class="stat-scrap">
+      <span class="stat-number">24,000+</span>
+      <span class="stat-label">全日制本科生</span>
+    </div>
+    <div class="stat-scrap">
+      <span class="stat-number">7,000+</span>
+      <span class="stat-label">博士·硕士研究生</span>
+    </div>
+    <div class="stat-scrap">
+      <span class="stat-number">73</span>
+      <span class="stat-label">年办学历史</span>
+    </div>
+  </div>
+
+  <!-- ===== ACADEMIC SCHOOLS ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">Schools &amp; Colleges</span>
+    <span class="section-title-cn">院系设置</span>
+  </div>
+
+  <div class="tags-cloud reveal">
+    <a href="http://wxy.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent">文学院</a>
+    <a href="http://yky.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent2">语言科学与艺术学院</a>
+    <a href="http://lwl.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent3">历史文化与旅游学院</a>
+    <span class="tag-item accent">公共管理与社会学院</span>
+    <a href="http://law.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent2">法学院</a>
+    <a href="http://marx.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent3">马克思主义学院</a>
+    <a href="http://foreign.jsnu.edu.cn" target="_blank" rel="noopener" class="tag-item accent">外国语学院</a>
+    <span class="tag-item accent2">教育科学学院</span>
+    <span class="tag-item accent3">数学与统计学院</span>
+    <span class="tag-item accent">物理与电子工程学院</span>
+    <span class="tag-item accent2">化学与材料科学学院</span>
+    <span class="tag-item accent3">生命科学学院</span>
+    <span class="tag-item accent">地理测绘与城乡规划学院</span>
+    <span class="tag-item accent2">体育学院</span>
+    <span class="tag-item accent3">音乐学院</span>
+    <span class="tag-item accent">美术学院</span>
+    <span class="tag-item accent2">传媒与影视学院</span>
+    <span class="tag-item accent3">商学院</span>
+    <span class="tag-item accent">江苏圣理工学院·中俄学院</span>
+    <span class="tag-item accent2">智慧教育学院</span>
+    <span class="tag-item accent3">机电工程学院</span>
+    <span class="tag-item accent">电气工程及自动化学院</span>
+    <span class="tag-item accent2">敬文书院</span>
+  </div>
+
+  <!-- ===== RESEARCH EXCELLENCE ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">Research Excellence</span>
+    <span class="section-title-cn">学科实力</span>
+  </div>
+
+  <div class="collage-grid reveal">
+    <div class="collage-card">
+      <div class="card-icon">&#128218;</div>
+      <h3>博士学位授权点</h3>
+      <p>2024 年获批博士学位授予单位，拥有中国语言文学、数学 2 个一级学科博士点，1 个博士后科研流动站。</p>
+    </div>
+    <div class="collage-card">
+      <div class="card-icon">&#128300;</div>
+      <h3>ESI 全球前 1% 学科</h3>
+      <p>化学、工程学、材料科学、数学、社会科学总论、计算机科学、植物与动物科学、农业科学共 8 个学科入选。</p>
+    </div>
+    <div class="collage-card">
+      <div class="card-icon">&#127891;</div>
+      <h3>硕士学位点</h3>
+      <p>31 个一级学科硕士点，20 个专业学位类别，覆盖文、理、工、管、法、教、艺等多学科门类。</p>
+    </div>
+    <div class="collage-card">
+      <div class="card-icon">&#127758;</div>
+      <h3>国际交流</h3>
+      <p>与 30 余个国家和地区的高校建立合作关系，设有中俄合作办学机构——江苏圣理工学院。</p>
+    </div>
+  </div>
+
+  <!-- ===== CAMPUS SPIRIT ===== -->
+  <div class="section-title-group reveal">
+    <span class="section-title-en">Campus Spirit</span>
+    <span class="section-title-cn">校园精神</span>
+  </div>
+
+  <div class="spirit-card reveal">
+    <p class="spirit-text">守正出新 &nbsp;·&nbsp; 坚志勇为</p>
+    <p class="spirit-sub">
+      坚守正道，开拓创新 &emsp; 坚定志向，勇于作为
+    </p>
+  </div>
+
+  <!-- ===== FLORA SYMBOLS ===== -->
+  <div class="flora-row reveal">
+    <div class="flora-item">
+      <span class="flora-emoji">&#127800;</span>
+      <span class="flora-cn">玉兰</span>
+      <span class="flora-label">校花 · Magnolia</span>
+    </div>
+    <div class="flora-item">
+      <span class="flora-emoji">&#127810;</span>
+      <span class="flora-cn">银杏</span>
+      <span class="flora-label">校树 · Ginkgo</span>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-card reveal">
+    <p class="address">
+      江苏省徐州市铜山新区上海路101号（泉山校区）<br>
+      江苏师范大学 &nbsp;·&nbsp; Jiangsu Normal University
+    </p>
+    <p class="copyright">
+      &copy; 2025 江苏师范大学校园展示页面 &nbsp;·&nbsp; 崇德厚学，励志敏行
+    </p>
+  </footer>
+
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

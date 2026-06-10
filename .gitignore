@@ -1,0 +1,20 @@
+# Figma export files (not part of the website)
+figma-svgs/
+design-figma-ready.svg
+design-layers.svg
+# logo-official.svg
+
+# Build/temp scripts
+build-sketch.py
+check-sketch.py
+debug-sketch.py
+fix-sketch.py
+build-figma-svgs.py
+
+# DS_Store
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

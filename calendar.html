@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学年校历 | 江苏师范大学</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.calendar-week-grid { display: grid; grid-template-columns: 100px 1fr; gap: 0; background: var(--paper); box-shadow: var(--card-shadow); border-radius: 2px; overflow: hidden; min-height: 380px; }
+.week-sidebar { background: var(--parchment-dark); padding: 1.5rem 0; text-align: center; border-right: 2px solid rgba(180,160,130,0.2); display: flex; flex-direction: column; justify-content: center; }
+.week-sidebar .big-week { font-size: 3.5rem; font-weight: 700; color: var(--ink-wash); line-height: 1; font-family: Georgia,serif; }
+.week-sidebar .week-label { font-size: 0.7rem; color: var(--ink-lighter); letter-spacing: 0.1em; margin-top: 0.3rem; }
+.week-detail { padding: 1.5rem 2rem; }
+.week-detail h3 { font-size: 1.1rem; color: var(--ink); margin-bottom: 1rem; }
+.week-detail .day-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.week-detail .day-item { flex: 1; min-width: 90px; background: var(--paper2); padding: 0.5rem; border-radius: 2px; text-align: center; border-top: 3px solid transparent; }
+.week-detail .day-item.weekend { background: rgba(212,169,160,0.06); }
+.week-detail .day-item.today { border-top-color: var(--aged-gold); background: rgba(196,163,90,0.08); }
+.week-detail .day-num { font-size: 1rem; font-weight: 700; color: var(--ink); display: block; }
+.week-detail .day-date { font-size: 0.6rem; color: var(--ink-lighter); display: block; margin-top: 0.2rem; }
+.week-events-list { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed rgba(180,160,130,0.25); }
+.week-events-list li { font-size: 0.82rem; color: var(--ink-light); line-height: 1.8; list-style: none; }
+.week-events-list li::before { content: "◆ "; color: var(--aged-gold); font-size: 0.5rem; }
+.semester-tabs { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem; }
+.semester-tab { padding: 0.5rem 1.5rem; border: 1px solid rgba(180,160,130,0.3); background: var(--paper); color: var(--ink-light); cursor: pointer; border-radius: 2px; font-family: serif; letter-spacing: 0.05em; transition: all 0.2s; font-size: 0.9rem; }
+.semester-tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+@media(max-width:700px){.calendar-week-grid{grid-template-columns:1fr}.week-sidebar{flex-direction:row;gap:0.5rem;padding:0.8rem;justify-content:center;align-items:baseline}.week-sidebar .big-week{font-size:2rem}}
+</style>
+</head>
+<body class="texture-rice-paper">
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="logo-official.svg" alt="校徽" class="nav-emblem">江苏师范大学
+    </a>
+    <button class="nav-toggle" onclick="this.nextElementSibling.classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a><a href="campus.html">校园详情</a><a href="departments.html">院系导航</a><a href="events.html">活动公布</a><a href="calendar.html" class="active">学年校历</a><a href="gallery.html">校园风光</a><a href="history.html">校史沿革</a><a href="contact.html">关于苏师</a>
+    </div>
+  </div>
+</nav>
+
+<div class="main-container">
+
+  <div class="page-banner reveal pattern-weave">
+    <h1>2025 — 2026 学年校历</h1>
+    <p class="page-sub">Academic Calendar — 数据来源：<a href="http://jwc.jsnu.edu.cn" target="_blank" rel="noopener" style="color:var(--aged-gold);">江苏师范大学教务处 jwc.jsnu.edu.cn</a></p>
+  </div>
+
+  <!-- Semester Tabs -->
+  <div class="semester-tabs reveal" id="semesterTabs">
+    <button class="semester-tab active" data-sem="1">第一学期 (9月 — 1月)</button>
+    <button class="semester-tab" data-sem="2">第二学期 (3月 — 7月)</button>
+  </div>
+
+  <!-- Week Selector -->
+  <div class="week-selector-bar reveal" id="weekSelector"></div>
+
+  <!-- Calendar Display -->
+  <div class="calendar-week-grid reveal">
+    <div class="week-sidebar">
+      <div class="big-week" id="currentWeek">1</div>
+      <div class="week-label">第 周</div>
+    </div>
+    <div class="week-detail">
+      <h3 id="weekTitle">第1周 · 9月1日 — 9月7日</h3>
+      <div class="day-row" id="dayRow"></div>
+      <ul class="week-events-list" id="weekEvents"></ul>
+    </div>
+  </div>
+
+  <!-- Key Dates Summary -->
+  <div class="stats-strip reveal" style="margin-top:2.5rem;">
+    <div class="stat-scrap"><span class="stat-number">9/6-7</span><span class="stat-label">老生报到</span></div>
+    <div class="stat-scrap"><span class="stat-number">9/8</span><span class="stat-label">正式上课</span></div>
+    <div class="stat-scrap"><span class="stat-number">1/17</span><span class="stat-label">寒假开始</span></div>
+    <div class="stat-scrap"><span class="stat-number">3/4</span><span class="stat-label">春季开学</span></div>
+    <div class="stat-scrap"><span class="stat-number">7/14</span><span class="stat-label">暑假开始</span></div>
+    <div class="stat-scrap"><span class="stat-number">50 天</span><span class="stat-label">寒/暑假时长</span></div>
+  </div>
+
+  <footer class="footer-card reveal">
+    <p class="address">江苏省徐州市铜山新区上海路101号（泉山校区）<br>江苏师范大学 · Jiangsu Normal University</p>
+    <p class="copyright">&copy; 2025 江苏师范大学校园展示页面 · 崇德厚学，励志敏行</p>
+    <a href="index.html" class="back-top">&#8593; 返回首页</a>
+  </footer>
+</div>
+
+<script>
+var semesterData = {
+  1: { weeks: [
+    {n:1, label:'9/1-9/7', events:['9/6-7 老生报到注册','9/7 2025级新生报到']},
+    {n:2, label:'9/8-9/14', events:['9/8 正式上课','新生军训开始(约2周)','补/退选课']},
+    {n:3, label:'9/15-9/21', events:['新生开学典礼暨军训汇演','中秋节前后']},
+    {n:4, label:'9/22-9/28', events:['新生正式上课','社团招新"百团大战"']},
+    {n:5, label:'9/29-10/5', events:['国庆节放假 (10/1-10/7)']},
+    {n:6, label:'10/6-10/12', events:['国庆假期后半段','按学校通知补课']},
+    {n:7, label:'10/13-10/19', events:['校庆月系列活动','期中教学检查']},
+    {n:8, label:'10/20-10/26', events:['秋季运动会(中下旬)','国际文化节']},
+    {n:9, label:'10/27-11/2', events:['全国大学英语四六级考试报名']},
+    {n:10, label:'11/3-11/9', events:['校园十佳歌手大赛','校园微电影作品征集']},
+    {n:11, label:'11/10-11/16', events:['"润德讲堂"系列学术讲座','教师资格考试(笔试)']},
+    {n:12, label:'11/17-11/23', events:['研究生入学考试报名确认']},
+    {n:13, label:'11/24-11/30', events:['民族文化节"榴光溢彩"']},
+    {n:14, label:'12/1-12/7', events:['校园迎新晚会','"暖冬行动"系列活动']},
+    {n:15, label:'12/8-12/14', events:['"12·5"心理健康游园会','全国大学英语四六级考试']},
+    {n:16, label:'12/15-12/21', events:['红色歌剧《信仰长歌》/ 原创舞剧展演']},
+    {n:17, label:'12/22-12/28', events:['全国硕士研究生招生考试(初试)','诚信考试教育']},
+    {n:18, label:'12/29-1/4', events:['元旦放假(1月1日)','期末复习']},
+    {n:19, label:'1/5-1/11', events:['期末复习周·备战考试']},
+    {n:20, label:'1/12-1/17', events:['期末考试周','1月17日 寒假正式开始']}
+  ]},
+  2: { weeks: [
+    {n:1, label:'3/4-3/8', events:['3/4 报到注册、正式上课','补/退选课']},
+    {n:2, label:'3/9-3/15', events:['雷锋月志愿服务系列活动','玉兰花开赏花季']},
+    {n:3, label:'3/16-3/22', events:['校园赏花活动·玉兰/樱花']},
+    {n:4, label:'3/23-3/29', events:['清明节前夕主题教育']},
+    {n:5, label:'3/30-4/5', events:['清明节放假(4月初)']},
+    {n:6, label:'4/6-4/12', events:['清明祭英烈主题教育','校园微电影大赛']},
+    {n:7, label:'4/13-4/19', events:['2026届优秀本科毕业生推荐评选']},
+    {n:8, label:'4/20-4/26', events:['校园吉尼斯挑战赛','期中教学检查']},
+    {n:9, label:'4/27-5/3', events:['劳动节放假(5/1-5/5)']},
+    {n:10, label:'5/4-5/10', events:['"五四"青年节表彰大会','大学生辩论赛决赛']},
+    {n:11, label:'5/11-5/17', events:['教师资格考试(面试)']},
+    {n:12, label:'5/18-5/24', events:['全国大学英语四六级报名']},
+    {n:13, label:'5/25-5/31', events:['端午节前夕']},
+    {n:14, label:'6/1-6/7', events:['端午节放假(农历五月初五)']},
+    {n:15, label:'6/8-6/14', events:['全国大学英语四六级考试','2026届研究生毕业典礼']},
+    {n:16, label:'6/15-6/21', events:['2026届本科生毕业典礼暨学位授予仪式']},
+    {n:17, label:'6/22-6/28', events:['期末复习周']},
+    {n:18, label:'6/29-7/5', events:['期末复习·论文提交']},
+    {n:19, label:'7/6-7/14', events:['期末考试周','7月14日 暑假正式开始','暑期社会实践出征']}
+  ]}
+};
+
+var currentSemester = 1;
+
+function getDayName(i) { return ['一','二','三','四','五','六','日'][i]; }
+
+function renderWeekSelector(sem) {
+  var data = semesterData[sem];
+  var html = '';
+  data.weeks.forEach(function(w) {
+    html += '<button class="week-btn' + (w.n === 1 ? ' active' : '') + '" data-week="' + w.n + '">' + w.n + '</button>';
+  });
+  document.getElementById('weekSelector').innerHTML = html;
+  showWeek(sem, 1);
+}
+
+function showWeek(sem, weekNum) {
+  var data = semesterData[sem].weeks.find(function(w) { return w.n === weekNum; });
+  if (!data) return;
+  document.getElementById('currentWeek').textContent = weekNum;
+  document.getElementById('weekTitle').textContent = '第' + weekNum + '周 · ' + data.label;
+
+  var days = [];
+  var baseDate = new Date(sem === 1 ? 2025 : 2026, sem === 1 ? 8 : 2, sem === 1 ? 1 : 4);
+  baseDate.setDate(baseDate.getDate() + (weekNum - 1) * 7);
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(baseDate);
+    d.setDate(d.getDate() + i);
+    days.push({name: getDayName(i), date: (d.getMonth()+1) + '/' + d.getDate(), weekend: i >= 5});
+  }
+
+  var dayHtml = '';
+  days.forEach(function(d) {
+    dayHtml += '<div class="day-item' + (d.weekend ? ' weekend' : '') + '"><span class="day-num">' + d.name + '</span><span class="day-date">' + d.date + '</span></div>';
+  });
+  document.getElementById('dayRow').innerHTML = dayHtml;
+
+  var evHtml = '';
+  data.events.forEach(function(ev) { evHtml += '<li>' + ev + '</li>'; });
+  document.getElementById('weekEvents').innerHTML = evHtml;
+
+  document.querySelectorAll('.week-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.querySelector('.week-btn[data-week="' + weekNum + '"]');
+  if (btn) btn.classList.add('active');
+}
+
+renderWeekSelector(1);
+
+document.getElementById('weekSelector').addEventListener('click', function(e) {
+  if (e.target.classList.contains('week-btn')) showWeek(currentSemester, parseInt(e.target.dataset.week));
+});
+
+document.getElementById('semesterTabs').addEventListener('click', function(e) {
+  if (e.target.classList.contains('semester-tab')) {
+    document.querySelectorAll('.semester-tab').forEach(function(t) { t.classList.remove('active'); });
+    e.target.classList.add('active');
+    currentSemester = parseInt(e.target.dataset.sem);
+    renderWeekSelector(currentSemester);
+  }
+});
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
